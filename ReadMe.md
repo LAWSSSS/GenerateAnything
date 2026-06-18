@@ -24,9 +24,7 @@ GLM 视觉 AI（通过 API Key）决定：放哪里、多大、倾斜多少度
 
 ---
 
-## 二、打包给实习生时应包含哪些文件
-
-### 必须打包（核心代码）
+## 二、核心代码
 
 ```
 gradio_auto/
@@ -55,40 +53,7 @@ gradio_auto/
     └── migrations/         # 背景场景图（至少 1 张）
 ```
 
-### 可选打包
 
-| 内容 | 说明 |
-|------|------|
-| `gradio_auto_v1_mask/` | v1 矩形 mask 备份版，一般不需要 |
-| `images/` 里的示例图 | 方便实习生直接跑通，可放 1 张物体 + 1~3 张背景 |
-
-### 不要打包
-
-| 内容 | 原因 |
-|------|------|
-| `output/` | 历史生成结果，体积大，会自己生成 |
-| `__pycache__/` | Python 缓存，无用 |
-| `.run.lock` | 运行时锁文件 |
-| `.DS_Store` | 系统垃圾文件 |
-| 启动脚本里的真实 API Key | **安全**：Key 应让实习生自己填 |
-
-### 一键打包命令（Mac/Linux）
-
-在项目上级目录执行：
-
-```bash
-cd "/Users/wangyutai/Documents/广西盛隆废钢判级/标定"
-
-zip -r gradio_auto_交付包.zip gradio_auto \
-  -x "gradio_auto/output/*" \
-  -x "gradio_auto/**/__pycache__/*" \
-  -x "gradio_auto/.run.lock" \
-  -x "gradio_auto/**/.DS_Store"
-```
-
-Windows 可用资源管理器选中 `gradio_auto` 文件夹 → 右键「压缩」，手动删掉 `output` 和 `__pycache__`。
-
----
 
 ## 三、前提条件
 
@@ -203,16 +168,6 @@ python3 main.py --log-level INFO
 | `generation.ai_only` | `true` | `true`=只用 AI，失败不 fallback |
 | `generation.loop_forever` | `true` | `false` 则跑完一轮退出 |
 
-### AI 模型选择（必须带 V）
-
-| 模型 | 说明 | 价格 |
-|------|------|------|
-| `glm-4v-plus` | 高级视觉，**当前推荐** | ¥4/M tokens |
-| `glm-4.5v` | 106B 视觉推理 | ¥2+6/M tokens |
-| `glm-4v-flash` / `glm-4.6v-flash` | 免费视觉 | 免费 |
-
-纯文本模型如 `glm-4.7` **不能看图**，填了会报错。
-
 ---
 
 ## 八、常见问题
@@ -262,7 +217,7 @@ gradio_auto/
 
 ---
 
-## 十、交付检查清单（实习生自测）
+## 十、交付检查清单
 
 - [ ] Python 3.10+ 已安装
 - [ ] `pip install -r requirements.txt` 成功
