@@ -1,0 +1,39 @@
+gradio:
+  url: "http://10.180.34.13:7860"
+  api_name: "/_run_2"
+  invert: false
+  threshold: 8
+
+ai_vision:
+  provider: "glm"
+  api_key: "bd9ca960661b4370a3771fb2be76b754.QS4mIKQTsGwDg86D"
+  base_url: "https://open.bigmodel.cn/api/paas/v4"
+  # 可选视觉模型 (必须带V才能看图):
+  #   glm-4v-plus      高级视觉 ¥4/M tokens (推荐)
+  #   glm-4.5v         最新106B ¥2+6/M tokens
+  #   glm-4v-flash     免费
+  model: "GLM-5V-Turbo"
+
+# ---- 图片路径 (相对于本文件所在目录) ----
+# 把原图放入 ./images/originals/
+# 把迁移图(背景图)放入 ./images/migrations/
+# 生成结果自动保存到 ./output/
+paths:
+  original_images: "./images/originals/"
+  migration_images: "./images/migrations/"
+  output: "./output/"
+
+generation:
+  # mode: "mask" = v1矩形mask, "brush" = v2智能蒙版绘制(AI决定位置+角度)
+  mode: "brush"
+  coverage_threshold: 0.85       # 覆盖率达到此值后切换下一张迁移图
+  region_ratio_min: 0.02         # 每次涂鸦区域最小占比
+  region_ratio_max: 0.04         # 每次涂鸦区域最大占比
+  max_dim_ratio: 0.12            # 椭圆单边最大不超过图片宽/高的12%
+  brush_blur_radius: 5           # v2模式: mask边缘高斯模糊半径(模拟画笔软边)
+  max_retries: 3                 # 单次生成失败重试次数
+  retry_delay: 5                 # 重试间隔 (秒)
+  ai_only: true                  # true=禁用fallback, AI失败则跳过
+  ai_retry_cooldown: 10          # AI失败后等待秒数
+  max_consecutive_skip: 5        # 连续跳过N次后暂停60s
+  loop_forever: true             # true = 全部完成后从头循环, 24h 运行
